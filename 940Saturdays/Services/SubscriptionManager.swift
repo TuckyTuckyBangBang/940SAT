@@ -148,6 +148,28 @@ final class SubscriptionManager {
         return currencyFormatter(for: monthly).string(from: NSNumber(value: total))
     }
 
+    /// Returns a human-readable trial length (e.g. "7-day" or "1-month") if the plan has a free intro offer.
+    func freeTrialLength(for plan: SubscriptionPlan) -> String? {
+        guard let product = products[plan],
+              let sub = product.subscription,
+              let intro = sub.introductoryOffer,
+              intro.paymentMode == .freeTrial else { return nil }
+        let count = intro.period.value
+        let unit: String
+        switch intro.period.unit {
+        case .day: unit = count == 1 ? "day" : "day"
+        case .week: unit = count == 1 ? "week" : "week"
+        case .month: unit = count == 1 ? "month" : "month"
+        case .year: unit = count == 1 ? "year" : "year"
+        @unknown default: return nil
+        }
+        // Normalize 1 week → "7-day", 2 weeks → "14-day"
+        if intro.period.unit == .week {
+            return "\(count * 7)-day"
+        }
+        return "\(count)-\(unit)"
+    }
+
     func introWeeklyPrice(for plan: SubscriptionPlan) -> String? {
         guard let product = products[plan],
               let sub = product.subscription,

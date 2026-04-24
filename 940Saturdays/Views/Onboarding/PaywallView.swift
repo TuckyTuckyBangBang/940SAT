@@ -141,7 +141,12 @@ struct PaywallView: View {
         case .annual:
             VStack(alignment: .leading, spacing: 4) {
                 if let annualPrice = manager.priceString(for: .annual) {
-                    if let monthlyTimes12 = manager.monthlyTimes12String() {
+                    if let trial = manager.freeTrialLength(for: .annual) {
+                        Text("\(trial) free trial")
+                            .font(BrandTypography.body(11, weight: .heavy))
+                            .foregroundStyle(BrandColors.emerald)
+                            .tracking(0.5)
+                    } else if let monthlyTimes12 = manager.monthlyTimes12String() {
                         HStack(spacing: 6) {
                             Text(monthlyTimes12)
                                 .font(BrandTypography.body(11))
@@ -154,7 +159,7 @@ struct PaywallView: View {
                                 .foregroundStyle(BrandColors.emerald)
                         }
                     }
-                    Text("\(annualPrice)/year")
+                    Text(manager.freeTrialLength(for: .annual) != nil ? "then \(annualPrice)/year" : "\(annualPrice)/year")
                         .font(BrandTypography.display(22, weight: .heavy))
                         .foregroundStyle(.white)
                     if let weekly = manager.standardWeeklyPrice(for: .annual) {
@@ -162,7 +167,7 @@ struct PaywallView: View {
                             .font(BrandTypography.body(13, weight: .semibold))
                             .foregroundStyle(BrandColors.amberBright)
                     }
-                    Text("Billed yearly. Cancel anytime.")
+                    Text("Auto-renews yearly. Cancel anytime.")
                         .font(BrandTypography.body(10))
                         .foregroundStyle(.white.opacity(0.4))
                 } else {
@@ -173,7 +178,13 @@ struct PaywallView: View {
         case .monthly:
             VStack(alignment: .leading, spacing: 4) {
                 if let monthlyPrice = manager.priceString(for: .monthly) {
-                    Text("\(monthlyPrice)/month")
+                    if let trial = manager.freeTrialLength(for: .monthly) {
+                        Text("\(trial) free trial")
+                            .font(BrandTypography.body(11, weight: .heavy))
+                            .foregroundStyle(BrandColors.emerald)
+                            .tracking(0.5)
+                    }
+                    Text(manager.freeTrialLength(for: .monthly) != nil ? "then \(monthlyPrice)/month" : "\(monthlyPrice)/month")
                         .font(BrandTypography.display(18, weight: .heavy))
                         .foregroundStyle(.white)
                     if let weekly = manager.standardWeeklyPrice(for: .monthly) {
@@ -181,7 +192,7 @@ struct PaywallView: View {
                             .font(BrandTypography.body(12, weight: .medium))
                             .foregroundStyle(.white.opacity(0.6))
                     }
-                    Text("Billed monthly. Cancel anytime.")
+                    Text("Auto-renews monthly. Cancel anytime.")
                         .font(BrandTypography.body(10))
                         .foregroundStyle(.white.opacity(0.4))
                 } else {
@@ -230,7 +241,7 @@ struct PaywallView: View {
     }
 
     private var purchaseCTA: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             Button {
                 Task {
                     if await manager.purchase(selectedPlan) {
@@ -258,6 +269,14 @@ struct PaywallView: View {
             .disabled(manager.isPurchasing || manager.products[selectedPlan] == nil)
             .opacity(manager.products[selectedPlan] == nil ? 0.6 : 1)
 
+            if let trialSubtitle {
+                Text(trialSubtitle)
+                    .font(BrandTypography.body(12, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 2)
+            }
+
             if let purchaseError {
                 Text(purchaseError)
                     .font(BrandTypography.body(11))
@@ -268,7 +287,22 @@ struct PaywallView: View {
 
     private var ctaTitle: String {
         if selectedPlan == .lifetime { return "Get lifetime access" }
-        return isInOnboarding ? "Start my free week" : "Subscribe now"
+        if let trial = manager.freeTrialLength(for: selectedPlan) {
+            return "Start \(trial) free trial"
+        }
+        if let price = manager.priceString(for: selectedPlan) {
+            let unit = selectedPlan == .monthly ? "month" : "year"
+            return "Subscribe for \(price)/\(unit)"
+        }
+        return "Subscribe now"
+    }
+
+    private var trialSubtitle: String? {
+        guard selectedPlan != .lifetime else { return nil }
+        guard let trial = manager.freeTrialLength(for: selectedPlan),
+              let price = manager.priceString(for: selectedPlan) else { return nil }
+        let unit = selectedPlan == .monthly ? "month" : "year"
+        return "Free for \(trial), then \(price) per \(unit). Cancel anytime."
     }
 
     private var skipButton: some View {
