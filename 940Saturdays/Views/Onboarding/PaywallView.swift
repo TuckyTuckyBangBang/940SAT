@@ -284,12 +284,22 @@ struct PaywallView: View {
     }
 
     private var fineprint: some View {
-        Text("Payment charged at end of free trial. Cancel anytime in Settings. Subscription auto-renews.")
-            .font(BrandTypography.body(10))
-            .foregroundStyle(.white.opacity(0.3))
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 8)
-            .lineSpacing(2)
+        VStack(spacing: 10) {
+            Text("Subscriptions auto-renew until cancelled. Payment is charged to your Apple ID at the end of any free trial. Cancel anytime at least 24 hours before the renewal date in iOS Settings → Apple ID → Subscriptions.")
+                .font(BrandTypography.body(10))
+                .foregroundStyle(.white.opacity(0.35))
+                .multilineTextAlignment(.center)
+                .lineSpacing(2)
+
+            HStack(spacing: 14) {
+                Link("Privacy Policy", destination: AppLinks.privacyPolicy)
+                Text("·").foregroundStyle(.white.opacity(0.25))
+                Link("Terms of Use", destination: AppLinks.termsOfService)
+            }
+            .font(BrandTypography.body(11, weight: .medium))
+            .foregroundStyle(.white.opacity(0.55))
+        }
+        .padding(.horizontal, 8)
     }
 
     private var restoreButton: some View {
