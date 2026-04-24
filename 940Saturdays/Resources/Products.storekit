@@ -1,0 +1,95 @@
+{
+  "identifier" : "9A7C3F8B-1E4D-4B2A-9A3F-940SAT00001",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "149.99",
+      "familyShareable" : false,
+      "internalID" : "NFSLIFETIME001",
+      "localizations" : [
+        {
+          "description" : "Pay once. Present forever.",
+          "displayName" : "Lifetime Access",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "940Saturdays.lifetime",
+      "referenceName" : "Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "2940000001",
+    "_developerTeamID" : "XCODETEAMID1",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 772742400,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "NFSGROUP01",
+      "localizations" : [
+        {
+          "description" : "Presence with your child",
+          "displayName" : "940 Saturdays Premium",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "940 Saturdays Premium",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "14.77",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "NFSMONTHLY001",
+          "localizations" : [
+            {
+              "description" : "Monthly presence with your child",
+              "displayName" : "Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "940Saturdays.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly",
+          "subscriptionGroupID" : "NFSGROUP01",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "115.21",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "NFSANNUAL001",
+          "localizations" : [
+            {
+              "description" : "Annual presence with your child",
+              "displayName" : "Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "940Saturdays.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Annual",
+          "subscriptionGroupID" : "NFSGROUP01",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
