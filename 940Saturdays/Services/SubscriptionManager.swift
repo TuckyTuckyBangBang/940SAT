@@ -3,8 +3,8 @@ import StoreKit
 import Observation
 
 enum SubscriptionPlan: String, CaseIterable, Identifiable {
-    case monthly = "940Saturdays.monthly"
-    case annual = "940Saturdays.annual"
+    case monthly = "PM1"
+    case annual = "PM2"
     case lifetime = "940Saturdays.lifetime"
 
     var id: String { rawValue }

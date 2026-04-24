@@ -132,4 +132,4 @@ One screen per frame, large text caption above or below. Suggested order:
 ## Launch pricing confirmation
 - Monthly: $14.77
 - Annual: $115.21 (35% off monthly × 12)
-- Lifetime: $149.99
+- Lifetime: $157.99

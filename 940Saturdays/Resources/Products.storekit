@@ -5,7 +5,7 @@
   ],
   "products" : [
     {
-      "displayPrice" : "149.99",
+      "displayPrice" : "157.99",
       "familyShareable" : false,
       "internalID" : "NFSLIFETIME001",
       "localizations" : [
@@ -57,7 +57,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "940Saturdays.monthly",
+          "productID" : "PM1",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Monthly",
           "subscriptionGroupID" : "NFSGROUP01",
@@ -78,7 +78,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "940Saturdays.annual",
+          "productID" : "PM2",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Annual",
           "subscriptionGroupID" : "NFSGROUP01",
