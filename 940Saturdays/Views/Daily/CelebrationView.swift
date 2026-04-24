@@ -200,7 +200,7 @@ struct ShareableStreakCard: View {
             Image(systemName: "heart.fill")
                 .font(.system(size: 20))
                 .foregroundStyle(.white)
-            Text("\(streak) days")
+            Text("\(streak) \(streak == 1 ? "day" : "days")")
                 .font(BrandTypography.display(34, weight: .heavy))
                 .foregroundStyle(.white)
             Text("of presence with \(childName)")

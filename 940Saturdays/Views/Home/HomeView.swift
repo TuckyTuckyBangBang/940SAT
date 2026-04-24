@@ -140,7 +140,7 @@ struct HomeView: View {
                 Text(greeting)
                     .font(BrandTypography.body(14))
                     .foregroundStyle(.black.opacity(0.5))
-                Text(child.name)
+                Text("with \(child.name)")
                     .font(BrandTypography.headline(28, weight: .bold))
                     .tracking(-0.5)
                     .foregroundStyle(.black)

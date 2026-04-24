@@ -38,12 +38,15 @@ enum StreakCalculator {
 
     static func weekDayPresence(reflections: [DailyReflection], now: Date = .now) -> [Bool] {
         let calendar = Calendar.current
-        guard let weekInterval = calendar.dateInterval(of: .weekOfYear, for: now) else {
+        let days = Set(reflections.map { calendar.startOfDay(for: $0.date) })
+        let today = calendar.startOfDay(for: now)
+        let weekdayIndex = calendar.component(.weekday, from: today) // 1=Sun..7=Sat
+        let offsetToMonday = (weekdayIndex == 1) ? -6 : -(weekdayIndex - 2)
+        guard let monday = calendar.date(byAdding: .day, value: offsetToMonday, to: today) else {
             return Array(repeating: false, count: 7)
         }
-        let days = Set(reflections.map { calendar.startOfDay(for: $0.date) })
         return (0..<7).map { offset in
-            guard let day = calendar.date(byAdding: .day, value: offset, to: weekInterval.start) else {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: monday) else {
                 return false
             }
             return days.contains(calendar.startOfDay(for: day))

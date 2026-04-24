@@ -103,9 +103,9 @@ struct MonthlyCapsuleView: View {
 
     private var statsRow: some View {
         HStack(spacing: 10) {
-            statCard(value: "\(daysPresent)", label: "Days present")
-            statCard(value: "\(memoriesCount)", label: "Memories")
-            statCard(value: "\(photosCount)", label: "Photos")
+            statCard(value: "\(daysPresent)", label: daysPresent == 1 ? "Day present" : "Days present")
+            statCard(value: "\(memoriesCount)", label: memoriesCount == 1 ? "Memory" : "Memories")
+            statCard(value: "\(photosCount)", label: photosCount == 1 ? "Photo" : "Photos")
         }
     }
 
@@ -148,55 +148,57 @@ struct MonthlyCapsuleView: View {
         .background(Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
+    @ViewBuilder
     private var photoCollage: some View {
         let photos = reflectionsThisMonth.filter { $0.photoData != nil }
-        guard !photos.isEmpty else {
-            return AnyView(
-                VStack(spacing: 10) {
-                    Image(systemName: "photo.stack")
-                        .font(.system(size: 32))
-                        .foregroundStyle(.white.opacity(0.25))
-                    Text("No photos yet this month")
-                        .font(BrandTypography.body(12))
-                        .foregroundStyle(.white.opacity(0.4))
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 32)
-                .background(Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            )
-        }
 
-        let featured = photos.first
-        let rest = Array(photos.dropFirst().prefix(4))
-
-        return AnyView(
+        if photos.isEmpty {
+            VStack(spacing: 10) {
+                Image(systemName: "photo.stack")
+                    .font(.system(size: 32))
+                    .foregroundStyle(.white.opacity(0.25))
+                Text("No photos yet this month")
+                    .font(BrandTypography.body(12))
+                    .foregroundStyle(.white.opacity(0.4))
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 32)
+            .background(Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        } else {
             HStack(spacing: 6) {
-                if let featured, let ui = UIImage(data: featured.photoData ?? Data()) {
+                if let first = photos.first {
+                    collagePhoto(first)
+                        .frame(maxWidth: .infinity)
+                        .aspectRatio(1, contentMode: .fit)
+                }
+
+                let rest = Array(photos.dropFirst().prefix(2))
+                if !rest.isEmpty {
+                    VStack(spacing: 6) {
+                        ForEach(rest) { r in
+                            collagePhoto(r)
+                                .frame(maxWidth: .infinity)
+                                .aspectRatio(1, contentMode: .fit)
+                        }
+                    }
+                    .frame(width: 110)
+                }
+            }
+        }
+    }
+
+    private func collagePhoto(_ reflection: DailyReflection) -> some View {
+        Color.clear
+            .overlay {
+                if let data = reflection.photoData, let ui = UIImage(data: data) {
                     Image(uiImage: ui)
                         .resizable()
                         .scaledToFill()
-                        .frame(maxWidth: .infinity)
-                        .aspectRatio(1, contentMode: .fit)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-
-                if !rest.isEmpty {
-                    VStack(spacing: 6) {
-                        ForEach(rest.prefix(2)) { r in
-                            if let data = r.photoData, let ui = UIImage(data: data) {
-                                Image(uiImage: ui)
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(maxWidth: .infinity)
-                                    .aspectRatio(1, contentMode: .fit)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                            }
-                        }
-                    }
-                    .frame(maxWidth: 100)
+                } else {
+                    Color.white.opacity(0.05)
                 }
             }
-        )
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private var memoryHighlights: some View {
@@ -310,9 +312,9 @@ struct MonthlyShareCard: View {
                 .padding(.horizontal, 20)
 
             VStack(spacing: 14) {
-                shareStat(number: daysPresent, label: "days present")
-                shareStat(number: memoriesCount, label: "memories captured")
-                shareStat(number: photosCount, label: "photos kept")
+                shareStat(number: daysPresent, label: daysPresent == 1 ? "day present" : "days present")
+                shareStat(number: memoriesCount, label: memoriesCount == 1 ? "memory captured" : "memories captured")
+                shareStat(number: photosCount, label: photosCount == 1 ? "photo kept" : "photos kept")
             }
             .padding(.vertical, 6)
 

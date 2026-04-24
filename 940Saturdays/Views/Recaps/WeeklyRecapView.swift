@@ -151,12 +151,15 @@ struct WeeklyRecapView: View {
     private func weekPresence() -> [Bool] {
         let cal = Calendar.current
         let days = Set(reflectionsThisWeek.map { cal.startOfDay(for: $0.date) })
-        var baseStart = cal.date(bySetting: .weekday, value: 2, of: weekInterval.start) ?? weekInterval.start
-        if baseStart > weekInterval.start {
-            baseStart = cal.date(byAdding: .day, value: -7, to: baseStart) ?? baseStart
+        // Labels are M T W T F S S — find the Monday of this week.
+        let today = cal.startOfDay(for: referenceDate)
+        let weekdayIndex = cal.component(.weekday, from: today) // 1=Sun, 2=Mon, ..., 7=Sat
+        let offsetToMonday = (weekdayIndex == 1) ? -6 : -(weekdayIndex - 2)
+        guard let monday = cal.date(byAdding: .day, value: offsetToMonday, to: today) else {
+            return Array(repeating: false, count: 7)
         }
         return (0..<7).map { offset in
-            guard let day = cal.date(byAdding: .day, value: offset, to: baseStart) else { return false }
+            guard let day = cal.date(byAdding: .day, value: offset, to: monday) else { return false }
             return days.contains(cal.startOfDay(for: day))
         }
     }
@@ -185,28 +188,32 @@ struct WeeklyRecapView: View {
     }
 
     private func photoTile(for reflection: DailyReflection) -> some View {
-        Group {
-            if let data = reflection.photoData, let ui = UIImage(data: data) {
-                Image(uiImage: ui)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                Color.white.opacity(0.05)
+        Color.clear
+            .aspectRatio(1, contentMode: .fill)
+            .overlay {
+                if let data = reflection.photoData, let ui = UIImage(data: data) {
+                    Image(uiImage: ui)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Color.white.opacity(0.05)
+                }
             }
-        }
-        .aspectRatio(1, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
     private var emptyPhotoSlot: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.white.opacity(0.04))
-            Image(systemName: "plus")
-                .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(.white.opacity(0.2))
-        }
-        .aspectRatio(1, contentMode: .fit)
+        Color.clear
+            .aspectRatio(1, contentMode: .fill)
+            .overlay {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color.white.opacity(0.04))
+                    .overlay {
+                        Image(systemName: "plus")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(.white.opacity(0.2))
+                    }
+            }
     }
 
     private func favoriteCard(_ r: DailyReflection) -> some View {
